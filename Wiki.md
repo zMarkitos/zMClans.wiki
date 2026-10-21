@@ -423,16 +423,3 @@ The API exposes immutable snapshots of clans, members, and homes. Lookups by UUI
 - Requires Paper API 1.20+ and Java 21. Vault and PlaceholderAPI are optional unless the configured economy mode requires them.
 - Update checks require a valid resource identifier; they are not needed for the plugin to work.
 ```
----
-
-**Key updates applied to the top placeholders:**
-
-Old format (`%zmclans_top:<N>%`, `%zmclans_top_points:<N>%`, etc.) is replaced by the new structured pattern:
-
-```
-%zmclans_top_<metric>_<position>_name%
-%zmclans_top_<metric>_<position>_value%
-%zmclans_top_<metric>_<position>_tag%
-```
-
-Where `<metric>` = `points` / `kills` / `kdr` / `deaths` / `members` and `<position>` = `1`, `2`, `3`, …
