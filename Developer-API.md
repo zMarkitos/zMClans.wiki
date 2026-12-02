@@ -47,7 +47,7 @@ softdepend: [zMClans]
 
 Use `depend` if your plugin requires zMClans to function. Use `softdepend` if your plugin can operate without it.
 
-## 18.2. Getting the API
+## Getting the API
 
 The main API class is:
 
@@ -65,7 +65,7 @@ if (candidate instanceof zMClans clans && clans.isEnabled()) {
 
 Keep the API instance available to the parts of your plugin that need clan functionality.
 
-## 18.3. Important API Rules
+## Important API Rules
 
 Before integrating zMClans, keep these rules in mind:
 
@@ -78,7 +78,7 @@ Before integrating zMClans, keep these rules in mind:
 
 If your plugin performs asynchronous operations, schedule API calls on the main thread using the Bukkit scheduler.
 
-## 18.4. Available API Methods
+## Available API Methods
 
 ### Clan Queries
 
@@ -142,7 +142,7 @@ The API also provides methods for performing supported clan operations.
 
 `createClan()` returns an `Optional<ClanSnapshot>`. An empty result means the creation failed, but does not specify the reason.
 
-## 18.5. Data Snapshots
+## Data Snapshots
 
 The API provides immutable Java records containing clan information.
 
@@ -199,7 +199,7 @@ Represents a clan home location.
 
 **Recommendation:** Use the clan UUID (`id()`) as the identifier when storing external statistics or associating data with a clan. Clan names and tags can change, but the UUID is the stable identifier.
 
-## 18.6. Bukkit Events
+## Bukkit Events
 
 zMClans provides Bukkit events that allow external plugins to react to clan changes without constantly checking the API.
 
@@ -233,7 +233,7 @@ Point and level change events provide the clan UUID instead.
 
 **Important:** There are currently no public events for clan disbanding, rank changes, tag changes, relationships, homes, or clan settings. Clan disbanding does not automatically trigger a leave event for every member.
 
-## 18.7. Integration Examples
+## Integration Examples
 
 The following examples demonstrate how other plugins can use zMClans without accessing its internal systems.
 
