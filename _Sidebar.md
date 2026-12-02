@@ -1,6 +1,6 @@
 ## zMClans
 
-- [[Home|Wiki Home]]
+- [[Home|Home]]
 
 ### Getting Started
 - [[Installation|Installation]]
