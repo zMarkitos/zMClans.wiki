@@ -1,343 +1,721 @@
-# zMClans Wiki
+<html>
+<body>
+<!--StartFragment--><h1><span>zMClans | Official Wiki</span></h1><p><span>Welcome to the official zMClans documentation!</span></p><p><span>zMClans is a modern, fully configurable clan management plugin designed for Minecraft servers. It provides everything needed to create and manage clans, establish alliances and rivalries, customize ranks, manage clan homes, and compete through a progression and leaderboard system.</span></p><h2><span>Documentation</span></h2><ul><li><p><a href="#1-introduction"><span>Introduction</span></a></p></li><li><p><a href="#2-requirements--installation"><span>Requirements &amp; Installation</span></a></p></li><li><p><a href="#3-getting-started"><span>Getting Started</span></a></p></li><li><p><a href="#4-player-commands"><span>Player Commands</span></a></p></li><li><p><a href="#5-clan-ranks--permissions"><span>Clan Ranks &amp; Permissions</span></a></p></li><li><p><a href="#6-clan-homes"><span>Clan Homes</span></a></p></li><li><p><a href="#7-alliances--rivalries"><span>Alliances &amp; Rivalries</span></a></p></li><li><p><a href="#8-clan-chat--friendly-fire"><span>Clan Chat &amp; Friendly Fire</span></a></p></li><li><p><a href="#9-levels--progression"><span>Levels &amp; Progression</span></a></p></li><li><p><a href="#10-statistics--leaderboards"><span>Statistics &amp; Leaderboards</span></a></p></li><li><p><a href="#11-administration"><span>Administration</span></a></p></li><li><p><a href="#12-configuration"><span>Configuration</span></a></p></li><li><p><a href="#13-guis--customization"><span>GUIs &amp; Customization</span></a></p></li><li><p><a href="#14-notifications--languages"><span>Notifications &amp; Languages</span></a></p></li><li><p><a href="#15-placeholderapi"><span>PlaceholderAPI</span></a></p></li><li><p><a href="#16-storage--database"><span>Storage &amp; Database</span></a></p></li><li><p><a href="#17-economy-integration"><span>Economy Integration</span></a></p></li><li><p><a href="#18-developer-api"><span>Developer API</span></a></p></li></ul><div><hr></div><h1><span>1. Introduction</span></h1><p><span>zMClans offers a complete clan management experience with an emphasis on customization, performance, and ease of use.</span></p><h3><span>Main Features</span></h3><ul><li><p><span>Complete clan management system.</span></p></li><li><p><span>Customizable clan names, tags, and colors.</span></p></li><li><p><span>Custom ranks with individual permissions.</span></p></li><li><p><span>Clan invitations and public joining.</span></p></li><li><p><span>Alliances and rivalries between clans.</span></p></li><li><p><span>Multiple named clan homes.</span></p></li><li><p><span>Private clan chat.</span></p></li><li><p><span>Friendly Fire protection.</span></p></li><li><p><span>Individual and clan statistics.</span></p></li><li><p><span>Points, levels, and progression.</span></p></li><li><p><span>Configurable clan capacity based on levels.</span></p></li><li><p><span>Interactive and customizable GUIs.</span></p></li><li><p><span>PlaceholderAPI integration.</span></p></li><li><p><span>SQLite and MySQL support.</span></p></li><li><p><span>Developer API and Bukkit events.</span></p></li><li><p><span>Spanish and English translations.</span></p></li></ul><h1><span>2. Requirements &amp; Installation</span></h1><h3><span>Requirements</span></h3>
+Requirement | Version
+-- | --
+Minecraft | 1.20+
+Server software | Paper / Purpur
+Java | 21+
 
-Modern, high-performance, fully configurable clan plugin for **Paper / Purpur 1.20+** (Java 21).
+<p><span>Events are synchronous, execute on the main server thread, and cannot be cancelled.</span></p><h3><span>Important API Rules</span></h3><ul><li><p><span>All API methods must be called from the main server thread.</span></p></li><li><p><span>Snapshots are immutable.</span></p></li><li><p><span>Database writes are asynchronous.</span></p></li><li><p><span>API mutations follow the plugin's permission rules, except </span><code><span>addPoints</span></code><span>, which does not perform Bukkit or rank permission checks.</span></p></li><li><p><span>Do not access internal services directly.</span></p></li><li><p><span>API events should execute quickly.</span></p></li></ul><p><strong><span>API Limitation:</span></strong><span> The current API does not expose methods for disbanding clans, editing homes, managing alliances or rivalries, modifying tags, or sending clan chat messages. These operations are currently available through the plugin's commands and GUIs.</span></p><div><hr></div><h1><span>Support &amp; Compatibility</span></h1><h3><span>Compatibility</span></h3><ul><li><p><span>Paper 1.20+</span></p></li><li><p><span>Purpur 1.20+</span></p></li><li><p><span>Minecraft 1.20, 1.20.6 and 1.21+</span></p></li><li><p><span>Java 21+</span></p></li></ul><h3><span>Additional Notes</span></h3><ul><li><p><span>Clan data is stored locally in the server process cache.</span></p></li><li><p><span>Multiple servers sharing the same MySQL database do not automatically synchronize their in-memory caches.</span></p></li><li><p><span>Database migrations are additive and preserve existing records.</span></p></li><li><p><span>Vault and PlaceholderAPI are optional integrations, except when required by the selected economy mode.</span></p></li></ul><p><span>Thank you for using </span><strong><span>zMClans</span></strong><span>!</span></p><!--EndFragment-->
+</body>
+</html># zMClans — Official Wiki
 
----
+Welcome to the official zMClans documentation!
 
-## Table of Contents
-1. [Introduction](#introduction)
-2. [Requirements & Installation](#requirements--installation)
-3. [Features](#features)
-4. [Player Commands](#player-commands)
-5. [Admin Commands](#admin-commands)
-6. [Clan Ranks & Permissions](#clan-ranks--permissions)
-7. [GUIs & YAML Configuration](#guis--yaml-configuration)
-8. [Languages & Placeholders](#languages--placeholders)
-9. [PlaceholderAPI](#placeholderapi)
-10. [Storage](#storage)
-11. [Leveling & Server Settings](#leveling--server-settings)
-12. [Public API & Events](#public-api--events)
-13. [Compatibility Notes](#compatibility-notes)
+zMClans is a modern, fully configurable clan management plugin designed for Minecraft servers. It provides everything needed to create and manage clans, establish alliances and rivalries, customize ranks, manage clan homes, and compete through a progression and leaderboard system.
 
 ---
 
-## Introduction
+# 1. Introduction
 
-zMClans is a modern clan plugin for Paper/Purpur servers. It offers full clan management, ranks, alliances, rivalries, homes, private chat, leveling, statistics, and a data-driven GUI system — all configurable through YAML.
+zMClans offers a complete clan management experience with an emphasis on customization, performance, and ease of use.
 
----
+### Main Features
 
-## Requirements & Installation
+- Complete clan management system.
+- Customizable clan names, tags, and colors.
+- Custom ranks with individual permissions.
+- Clan invitations and public joining.
+- Alliances and rivalries between clans.
+- Multiple named clan homes.
+- Private clan chat.
+- Friendly Fire protection.
+- Individual and clan statistics.
+- Points, levels, and progression.
+- Configurable clan capacity based on levels.
+- Interactive and customizable GUIs.
+- PlaceholderAPI integration.
+- SQLite and MySQL support.
+- Developer API and Bukkit events.
+- Spanish and English translations.
+
+# 2. Requirements & Installation
 
 ### Requirements
-- **Server:** Paper, Purpur, or compatible forks (API 1.20+; supports 1.20, 1.20.6, 1.21+).
-- **Java:** Java 21 or higher.
-- **Optional:** Vault (economy), PlaceholderAPI (placeholders in chat, scoreboards, tablists).
+
+| Requirement | Version |
+|---|---|
+| Minecraft | 1.20+ |
+| Server software | Paper / Purpur |
+| Java | 21+ |
+
+### Optional Dependencies
+
+- **Vault:** Required when using Vault as the economy provider.
+- **PlaceholderAPI:** Required for PlaceholderAPI support and CUSTOM economy mode.
 
 ### Installation
-1. Download `zMClans-1.0.0.jar` from `target/`.
-2. Drop it into your server's `plugins/` folder.
-3. Start/restart the server to generate `plugins/zMClans/`.
-4. Edit `config.yml`, `ranks.yml`, `guis/`, and `langs/` as needed.
-5. Run `/zmclan reload` to apply changes without restarting.
 
----
+1. Download the latest zMClans `.jar` file.
+2. Place it inside your server's `plugins/` folder.
+3. Start or restart your server.
+4. Open the generated `plugins/zMClans/` folder.
+5. Configure the plugin according to your preferences.
+6. Execute `/zmclan reload` to apply configuration changes.
 
-## Features
+The plugin automatically generates its configuration files on the first startup.
 
-- **Full clan management:** create, invite, accept, deny, leave, kick, disband.
-- **Public join:** clans can enable open join; players use `/clan join <clan>` without invitation.
-- **Alliances & rivalries:** mutual ally requests, rivalries, relationship removal, per-level limits.
-- **Ally interactions:** shared homes, ally chat, ally PvP toggles.
-- **Hierarchical rank system:** custom ranks with priorities and permissions (`ranks.yml`).
-- **Named clan homes:**
-  - Create, visit, delete multiple homes per clan; limits per level.
-  - Configurable warmup with real-time movement cancellation (camera rotation ignored).
-  - Configurable cooldown with bypass permission.
-  - Ally-shared home visibility and access controlled by rank permissions.
-- **Private clan chat:** uses Paper's `AsyncChatEvent`, toggle or direct message, fully configurable format.
-- **Friendly fire:** melee and projectile protection; toggle via `/clan ff` or settings GUI; separate ally PvP toggle.
-- **Async invitation system:** auto-expiry in a separate thread, duplicate/size/other-clan validation, configurable notifications.
-- **Points, levels & leaderboard:**
-  - Points for create, join, kills, deaths, rank changes (`levels.yml`).
-  - Visual + chat feedback for points and level-ups; global announcements for clan creation/disband.
-  - Paginated leaderboard with filters: members, points, kills, KDR, deaths.
-  - Member, home, ally and rival capacity per level.
-- **Individual & clan stats:** kills, deaths, KDR persisted per player and clan.
-- **Admin tools:** query clans/members, manage leadership, edit points, reload.
-- **Tag & color customization (`/clan modtag <tag>`):**
-  - Adventure MiniMessage (gradients, safe decorations).
-  - Hex and legacy codes.
-  - Validation counts only visible text; enforces `clan.tag.min-length` and `clan.tag.max-length`.
-  - Blocks click/hover/command injections — only colors and visual styles allowed.
-- **Decoupled GUIs:** fully data-driven YAML menus.
+# 3. Getting Started
 
----
+Once installed, players can start creating and managing clans.
 
-## Player Commands
+### Creating a Clan
 
-**Root:** `/clan` — aliases: `/c`, `/clans`
+Use:
 
-| Command | Description | Permission | Rank Perm |
-| :--- | :--- | :--- | :--- |
-| `/clan` (`menu`, `gui`) | Opens the main menu | `zmclan.player.menu` | — |
-| `/clan create <name> [tag/modtag]` | Creates a clan (tag optional) | `zmclan.player.create` | — |
-| `/clan info [clan]` | Clan info | `zmclan.player.info` | — |
-| `/clan list` | Leaderboard menu | `zmclan.player.list` | — |
-| `/clan invite <player>` | Invites a player | `zmclan.player.invite` | `INVITE` |
-| `/clan invites` | Received invitations GUI | `zmclan.player.invites` | — |
-| `/clan accept [clan]` | Accepts a pending invite | `zmclan.player.accept` | — |
-| `/clan deny [clan]` | Denies a pending invite | `zmclan.player.deny` | — |
-| `/clan join <clan>` | Joins a clan with open invitations | `zmclan.player.join` | — |
-| `/clan members` | Members GUI | `zmclan.player.members` | — |
-| `/clan setrank <player> <rank>` | Sets a member's rank | `zmclan.player.rank` | `PROMOTE` |
-| `/clan kick <player>` | Kicks a member | `zmclan.player.kick` | `KICK` |
-| `/clan leave` | Leaves the clan | `zmclan.player.leave` | — |
-| `/clan disband [confirm]` | Disbands the clan | `zmclan.player.disband` | `DISBAND` |
-| `/clan home [name]` | No name: opens GUI; name: teleport | `zmclan.player.homes` / `zmclan.player.home` | `USE_HOME` |
-| `/clan homes` | Homes GUI | `zmclan.player.homes` | — |
-| `/clan sethome [name]` | Creates/updates a home | `zmclan.player.sethome` | `SET_HOME` |
-| `/clan delhome\|deletehome <name>` | Deletes a home | `zmclan.player.delhome` | `SET_HOME` |
-| `/clan chat [message]` | Toggles or sends clan chat | `zmclan.player.chat` | `USE_CHAT` |
-| `/clan ff` | Toggles friendly fire | `zmclan.player.settings` | `EDIT_SETTINGS` |
-| `/clan desc <text>` | Changes description | `zmclan.player.description` | `EDIT_DESCRIPTION` |
-| `/clan modtag <tag>` | Changes tag/colors (gradients/hex) | `zmclan.player.modtag` | `MODTAG` |
-| `/clan settings` | Settings GUI | `zmclan.player.settings` | `EDIT_SETTINGS` |
-| `/clan ally add <clan>` | Sends an ally request | `zmclan.player.relations` | `EDIT_SETTINGS` |
-| `/clan ally accept\|deny\|cancel <clan>` | Manages ally requests | `zmclan.player.relations` | `EDIT_SETTINGS` |
-| `/clan ally remove <clan>` | Removes ally / cancels request | `zmclan.player.relations` | `EDIT_SETTINGS` |
-| `/clan rival add\|remove <clan>` | Manages rivalries | `zmclan.player.relations` | `EDIT_SETTINGS` |
-| `/clan relation remove <clan>` | Removes ally or rivalry | `zmclan.player.relations` | `EDIT_SETTINGS` |
-| `/clan stats` | Opens consolidated clan info | `zmclan.player.info` | — |
-| `/clan help` | Shows command help | `zmclan.player.help` | — |
+`/clan create <name> [tag]`
 
-> All `zmclan.player.*` nodes are **denied by default**. Use `zmclan.player` as the parent node to grant all player features.
+Example:
 
-### Special Player Permissions
-- `zmclans.clan.bypass.cooldown` — skips home teleport cooldown.
-- `zmclans.clan.bypass.cost` — skips clan creation cost.
+`/clan create Zephy ZPH`
 
----
+The tag is optional. If no custom tag is provided, the clan name will be used as its visible tag.
 
-## Admin Commands
+Clan creation may require an economy payment depending on your server configuration.
 
-**Root:** `/zmclan` — aliases: `/zmclans`, `/clanadmin`
+### Inviting Players
 
-Each subcommand requires its specific admin permission (denied by default). `zmclans.admin` is the parent node for full access. YAML `CMD_CONSOLE:` actions additionally require `zmclans.admin.console`.
+Use:
 
-| Command | Permission | Description |
-| :--- | :--- | :--- |
-| `/zmclan help` | `zmclans.admin.help` | Lists admin commands |
-| `/zmclan reload` | `zmclans.admin.reload` | Reloads config, langs, ranks, GUIs |
-| `/zmclan list [page]` | `zmclans.admin.list` | Paginated clan list (10/page) |
-| `/zmclan members <clan> [page]` | `zmclans.admin.members` | Members, ranks, online status |
-| `/zmclan info <clan>` | `zmclans.admin.info` | Clan details |
-| `/zmclan disband\|delete <clan>` | `zmclans.admin.disband` | Disbands a clan |
-| `/zmclan setleader <clan> <player>` | `zmclans.admin.setleader` | Transfers leadership |
-| `/zmclan points <add\|set\|remove> <clan> <amount>` | `zmclans.admin.points` | Updates points & level |
+`/clan invite <player>`
 
----
+Players can accept invitations with:
 
-## Clan Ranks & Permissions
+`/clan accept`
 
-Defined in `ranks.yml`. Hierarchy is driven by `priority` (higher = stronger). A member cannot kick or promote someone with equal or higher priority.
+They can also reject invitations using:
 
-### Available Rank Permissions
-- `USE_HOME` — use `/clan home`
-- `USE_CHAT` — clan private chat
-- `INVITE` — invite players
-- `KICK` — kick lower ranks
-- `PROMOTE` — change lower ranks
-- `SET_HOME` — set clan homes
-- `EDIT_DESCRIPTION` — edit description
-- `EDIT_SETTINGS` — manage settings (open invites, public join, shared homes, ally options)
-- `TRANSFER_LEADER` — transfer ownership
-- `DISBAND` — disband the clan
-- `MODTAG` — modify tag & colors
+`/clan deny`
+
+### Public Joining
+
+Clans can enable public joining through their settings.
+
+When enabled, other players can join without receiving an invitation:
+
+`/clan join <clan>`
+
+### Viewing Clan Information
+
+Use:
+
+`/clan info [clan]`
+
+This opens the clan information menu, displaying available details and statistics.
+
+# 4. Player Commands
+
+All player commands use `/clan` and support the aliases `/c` and `/clans`.
+
+| Command | Description |
+|---|---|
+| `/clan` | Opens the main menu. |
+| `/clan create <name> [tag]` | Creates a clan. |
+| `/clan info [clan]` | Displays clan information. |
+| `/clan list` | Opens the clan leaderboard. |
+| `/clan invite <player>` | Invites a player. |
+| `/clan invites` | Displays received invitations. |
+| `/clan accept [clan]` | Accepts an invitation. |
+| `/clan deny [clan]` | Rejects an invitation. |
+| `/clan join <clan>` | Joins a publicly accessible clan. |
+| `/clan members` | Opens the members menu. |
+| `/clan setrank <player> <rank>` | Changes a member's rank. |
+| `/clan kick <player>` | Removes a member. |
+| `/clan leave` | Leaves the current clan. |
+| `/clan disband [confirm]` | Disbands the clan. |
+| `/clan home [name]` | Opens homes or teleports to one. |
+| `/clan homes` | Opens the clan homes menu. |
+| `/clan sethome [name]` | Creates or updates a home. |
+| `/clan delhome <name>` | Deletes a home. |
+| `/clan chat [message]` | Toggles or sends a clan message. |
+| `/clan ff` | Toggles Friendly Fire. |
+| `/clan desc <text>` | Changes the clan description. |
+| `/clan modtag <tag>` | Changes the clan tag and formatting. |
+| `/clan settings` | Opens clan settings. |
+| `/clan ally add <clan>` | Sends an alliance request. |
+| `/clan ally accept <clan>` | Accepts an alliance request. |
+| `/clan ally deny <clan>` | Rejects an alliance request. |
+| `/clan ally cancel <clan>` | Cancels an outgoing request. |
+| `/clan ally remove <clan>` | Removes or rejects an alliance. |
+| `/clan rival add <clan>` | Declares a rivalry. |
+| `/clan rival remove <clan>` | Removes a rivalry. |
+| `/clan relation remove <clan>` | Removes an existing relationship. |
+| `/clan stats` | Opens clan information and statistics. |
+| `/clan help` | Displays command help. |
+
+**Important:** The clan leader cannot leave their own clan. They must transfer leadership or disband the clan first.
+
+# 5. Clan Ranks & Permissions
+
+zMClans includes a customizable rank system that allows clan leaders to control what each member can do.
+
+Ranks are configured in `ranks.yml`.
 
 ### Default Ranks
-1. **member** (Priority 1) — `USE_HOME`, `USE_CHAT`
-2. **officer** (Priority 2) — above + `INVITE`
-3. **admin** (Priority 3) — above + `KICK`, `PROMOTE`, `SET_HOME`, `EDIT_DESCRIPTION`, `MODTAG`
-4. **leader** (Priority 4) — protected (`is-leader: true`), all permissions
 
----
+| Rank | Priority | Description |
+|---|---:|---|
+| Member | 1 | Basic clan member. |
+| Officer | 2 | Can invite players. |
+| Admin | 3 | Can manage members and clan settings. |
+| Leader | 4 | Full clan management permissions. |
 
-## GUIs & YAML Configuration
+Higher priority means higher authority.
 
-Menus live in `guis/` and follow a DeluxeMenus-like convention.
+A player cannot promote or kick another member whose rank has equal or higher priority.
 
-### Menu Files
-- `general.yml` — no-clan menu (`clan_start`) and main menu (`clan_main`)
-- `members.yml` — paginated member list
-- `member_manage.yml` — per-member panel (promote, demote, kick, transfer)
-- `clanlist.yml` — paginated clan ranking/browser
-- `invite.yml` — online player picker for invites (1-click)
-- `invites.yml` — received invites (Left = accept, Right = deny)
-- `settings.yml` — clan settings panel
-- `clan_info.yml` — clan info & stats
-- `homes.yml` — homes management (incl. ally-shared)
-- `confirm.yml` — generic confirmation menu
+### Available Rank Permissions
 
-### Item Properties
-- `material` — Bukkit material (e.g. `EMERALD`, `playerhead`)
-- `slot` — single slot (0–53)
-- `slots` — list/range for filler items
-- `display-name` / `display_name` — visible name (supports `&#RRGGBB` and `&a`)
-- `lore` — list of lore lines
-- `glow` — `true` / `false`
-- `item-flags` / `item_flags` — Bukkit flags
-- `action` — see below
-- `require-rank-permission` / `require_rank_permission` — hides item without permission
+| Permission | Description |
+|---|---|
+| `USE_HOME` | Use clan homes. |
+| `USE_CHAT` | Use clan chat. |
+| `INVITE` | Invite players. |
+| `KICK` | Remove lower-ranked members. |
+| `PROMOTE` | Change lower-ranked members' ranks. |
+| `SET_HOME` | Manage clan homes. |
+| `EDIT_DESCRIPTION` | Change the clan description. |
+| `EDIT_SETTINGS` | Manage clan settings. |
+| `TRANSFER_LEADER` | Transfer clan leadership. |
+| `DISBAND` | Disband the clan. |
+| `MODTAG` | Modify the clan tag. |
 
-### Action Types
-- `CLOSE` — close inventory
-- `CANCEL` — return to previous/main menu
-- `PAGE_NEXT` / `PAGE_PREV` — pagination
-- `OPEN_GUI:<name>` — open another menu
-- `CREATE_CLAN` — show clan creation instructions
-- `SHOW_HELP` — show command help
-- `TOGGLE_CHAT` — toggle clan chat
-- `CLAN_HOME_OR_SETHOME` — Left = teleport, Right = set home
-- `TOGGLE_SETTING:<key>` — e.g. `friendly_fire`, `open_invitations`
-- `MEMBER_PROMOTE`, `MEMBER_DEMOTE`, `MEMBER_KICK`, `MEMBER_TRANSFER_LEADER`
-- `CMD_PLAYER:<command>` — run as player
-- `CMD_CONSOLE:<command>` — run from console
+The leader automatically has all rank permissions.
 
-### Notifications (`notifications.yml`)
-Each event toggles `title`, `actionbar`, and `sound` independently. Titles support `title`, `subtitle`, `fade-in`, `stay`, `fade-out`. Sounds use `org.bukkit.Sound` names with `volume` and `pitch`.
+# 6. Clan Homes
 
-**Included events:**
-- Progression: `clan-points-earned`, `clan-levelup`, `clan-create`, `clan-disband`
-- Members: `member-promote`, `member-demote`, `member-kick`, `member-join`, `member-leave`, `member-joined`, `member-left`, `member-kicked`, `transfer-leader`
-- Invitations: `invite-sent`, `invite-received`, `invite-accepted`
-- Homes & allies: `home-teleport`, `home-set`, `ally-accepted`
+Clans can create multiple named homes, allowing members to teleport to different clan locations.
 
-Global creation/disband announcements and points/level messages are in the language file, not here.
+### Available Commands
 
----
+- `/clan sethome [name]` — Creates or updates a home.
+- `/clan home` — Opens the homes menu.
+- `/clan home <name>` — Teleports to a specific home.
+- `/clan homes` — Displays available homes.
+- `/clan delhome <name>` — Deletes a home.
 
-## Languages & Placeholders
+If no name is provided when creating a home, `default` is used.
 
-### Language (`config.yml`)
-Set `language: "ES"` or `"EN"` — loads from `plugins/zMClans/langs/`:
-- `lang_ES.yml` — full Spanish
-- `lang_EN.yml` — full English
+### Teleportation Settings
 
-Both files share identical keys and support `&#RRGGBB` hex colors.
+zMClans supports:
 
-### Main Config Files
-- `config.yml` — name/tag validation, cost, invites, homes, chat, leaderboard cache, storage, economy, relation colors
-- `levels.yml` — level formula, point deltas, per-level limits, informative rewards
-- `ranks.yml` — ranks, priorities, formats, permissions
-- `notifications.yml` — titles, actionbars, sounds per event
-- `guis/*.yml` — menus
+- Configurable teleport warmup.
+- Movement detection to cancel teleportation.
+- Configurable teleport cooldown.
+- Permission-based cooldown bypass.
+- Home limits based on clan level.
+- Shared homes between allied clans.
 
-### Built-in Placeholders (messages & GUIs)
-- `{player}`, `{clan}`, `{tag}`, `{leader}`, `{rank}`
-- `{members}`, `{points}`, `{created_at}`
-- `{home_location}`
-- `{friendly_fire_status}`, `{chat_status}`
-- `{creation_cost}`, `{max}`
-- Extended in menus: `{homes_count}`, `{allies_count}`, `{rivals_count}`
+Camera rotation alone does not cancel the teleport warmup.
 
----
+### Cooldown Bypass
 
-## PlaceholderAPI
+Permission:
 
-With PlaceholderAPI installed, the plugin registers `%zmclans_...%` and relational `%rel_zmclans_relation_...%` expansions.
+`zmclans.clan.bypass.cooldown`
 
-### 1. Identification & State
-- `%zmclans_hasclan%` — `true`/`false`
-- `%zmclans_hasclan_formated%` — formatted tag if in clan
-- `%zmclans_hasclan_formated_nocolor%` — clean tag
-- `%zmclans_clan%` / `%zmclans_name%` — clan name
-- `%zmclans_clanid%` — clan UUID
+# 7. Alliances & Rivalries
 
-### 2. Tags & ModTags
-- `%zmclans_modtag%` — styled tag (or clan name if no custom tag)
-- `%zmclans_tag%` / `%zmclans_tag_color%` / `%zmclans_tag_formated%`
-- `%zmclans_tag_nocolor%` / `%zmclans_tag_formated_nocolor%`
+Clans can establish relationships with other clans.
 
-### 3. Leadership & Members
-- `%zmclans_leader%` / `%zmclans_leader_formated%`
-- `%zmclans_is_leader%` — `true`/`false`
-- `%zmclans_members%` / `%zmclans_count_members%`
-- `%zmclans_onlinemembers%` / `%zmclans_count_onlinemembers%`
-- `%zmclans_slots%` / `%zmclans_slots_total%`
+### Alliances
 
-### 4. Points & Ranking
-- `%zmclans_points%` — formatted with thousands separator
-- `%zmclans_points_unformated%` — raw number
-- `%zmclans_current_position%` / `%zmclans_top%` — clan position
+Alliances allow two clans to establish a friendly relationship.
 
-#### Top / Ranking Placeholders (New Format)
-```
-%zmclans_top_<metric>_<position>_name%    → clan name at position
-%zmclans_top_<metric>_<position>_value%   → metric value at position
-%zmclans_top_<metric>_<position>_tag%     → clan tag at position
-```
+To create an alliance:
 
-**Available metrics:** `points`, `kills`, `kdr`, `deaths`, `members`
-**Positions:** `1`, `2`, `3`, … (any positive integer)
+`/clan ally add <clan>`
 
-**Examples:**
-- `%zmclans_top_points_1_name%` → name of the #1 clan by points
-- `%zmclans_top_points_1_value%` → points of the #1 clan
-- `%zmclans_top_points_1_tag%` → tag of the #1 clan
-- `%zmclans_top_kdr_3_value%` → KDR of the #3 clan in KDR ranking
-- `%zmclans_top_kills_2_tag%` → tag of the #2 clan by kills
-- `%zmclans_top_deaths_1_name%` → name of the #1 clan by deaths
-- `%zmclans_top_members_5_value%` → member count of the #5 clan by size
+The other clan must accept the request:
 
-### 5. Settings & States
-- `%zmclans_desc%` / `%zmclans_desc_color%` / `%zmclans_desc_nocolor%`
-- `%zmclans_is_ff%` / `%zmclans_global_ff%` — `true`/`false`
-- `%zmclans_is_ff_formated%` — `ON`/`OFF`
-- `%zmclans_isopen%` / `%zmclans_isopen_formated%`
-- `%zmclans_chat_active%` / `%zmclans_chat_active_formatted%`
+`/clan ally accept <clan>`
 
-### 6. Home & Dates
-- `%zmclans_hashome%` — `true`/`false`
-- `%zmclans_home%` — `world (100, 64, -200)`
-- `%zmclans_home_world%`, `%zmclans_home_x%`, `%zmclans_home_y%`, `%zmclans_home_z%`
-- `%zmclans_creation_date%` — `YYYY-MM-DD`
-- `%zmclans_creation_hours%` — unix timestamp
+Both clans must agree before an alliance becomes active.
 
-### 7. Player Info in Clan
-- `%zmclans_player_role%` — rank ID
-- `%zmclans_player_role_formated%` — colored rank name
-- `%zmclans_player_role_prefix%` — rank prefix
-- `%zmclans_player_joindate%`
-- `%zmclans_player_permissions_amount%`
-- `%zmclans_player_kills%`, `%zmclans_player_deaths%`, `%zmclans_player_kdr%`
+Available commands:
 
-### 8. Cross-Lookup
-- `%zmclans_search_player_clan:<player>%` — clan name of the given player
+- `/clan ally add <clan>`
+- `/clan ally accept <clan>`
+- `/clan ally deny <clan>`
+- `/clan ally cancel <clan>`
+- `/clan ally remove <clan>`
 
-### 9. Relational Placeholders
-- `%rel_zmclans_relation_relboolean_member%` — same clan
-- `%rel_zmclans_relation_relboolean_ally%` — allies
-- `%rel_zmclans_relation_relboolean_rival%` — rivals
-- `%rel_zmclans_relation_relboolean_neutral%` — neutral / no clan
-- `%rel_zmclans_relation_relcolor%` / `%rel_zmclans_relation_reltext%` — configured color for `sameclan`, `ally`, `rival`, `neutral`
-- `%rel_zmclans_relation_reltext_coloured%` — legacy color codes
-- `%rel_zmclans_relation_reltype%` — returns `sameclan`, `ally`, `rival`, `neutral`
+### Rivalries
 
----
+Rivalries establish a mutual hostile relationship between two clans.
 
-## Storage
+Declare a rivalry:
 
-Native **SQLite** and **MySQL** support via HikariCP.
+`/clan rival add <clan>`
+
+Remove a rivalry:
+
+`/clan rival remove <clan>`
+
+### Alliance Settings
+
+Clan settings allow you to configure:
+
+- Shared homes.
+- Alliance chat.
+- PvP between allied players.
+
+Alliance and rivalry limits can depend on clan level.
+
+# 8. Clan Chat & Friendly Fire
+
+### Private Clan Chat
+
+Members can communicate privately with other clan members.
+
+Toggle clan chat mode:
+
+`/clan chat`
+
+Send a single message without changing chat mode:
+
+`/clan chat <message>`
+
+The chat format supports clan tags, rank prefixes, and customizable formatting.
+
+### Friendly Fire
+
+Friendly Fire controls whether clan members can damage each other.
+
+Toggle it using:
+
+`/clan ff`
+
+The system protects members against melee and projectile damage, including arrows and tridents.
+
+Alliance PvP is configured separately through clan settings.
+
+# 9. Levels & Progression
+
+zMClans includes a progression system based on clan points.
+
+Clans earn or lose points through configurable actions.
+
+### Available Point Events
+
+- Creating a clan.
+- Joining a clan.
+- Killing players.
+- Dying.
+- Promoting members.
+- Demoting members.
+
+All point values can be customized in `levels.yml`.
+
+### Level Calculation
+
+Clan levels are calculated using the configured progression formula:
+
+`base-points * (level ^ exponent)`
+
+You can configure:
+
+- Starting level.
+- Maximum level.
+- Base points.
+- Progression exponent.
+- Points gained or lost per action.
+
+Progression can also be disabled.
+
+### Level-Based Limits
+
+Clan levels can determine:
+
+- Maximum members.
+- Maximum homes.
+- Maximum allies.
+- Maximum rivals.
+
+If a limit is reduced, existing data is preserved. Clans simply cannot add more entries until they are below the new limit.
+
+**Note:** The example rewards in `levels.yml` are informational only. They do not automatically execute commands or grant items.
+
+# 10. Statistics & Leaderboards
+
+zMClans tracks both individual and clan statistics.
+
+### Individual Statistics
+
+Each player has persistent statistics:
+
+- Kills.
+- Deaths.
+- KDR.
+- Clan joining date.
+
+### Clan Statistics
+
+Each clan tracks:
+
+- Total kills.
+- Total deaths.
+- KDR.
+- Points.
+- Level.
+- Member count.
+
+### Leaderboard
+
+The leaderboard supports pagination and the following sorting options:
+
+- Members.
+- Points.
+- Kills.
+- KDR.
+- Deaths.
+
+Leaderboard caching can be configured through `leaderboard.refresh-interval`.
+
+# 11. Administration
+
+Administrators have access to additional commands for managing clans across the server.
+
+Main command:
+
+`/zmclan`
+
+Aliases: `/zmclans`, `/clanadmin`
+
+### Administrative Commands
+
+| Command | Description |
+|---|---|
+| `/zmclan help` | Displays administrative commands. |
+| `/zmclan reload` | Reloads plugin configurations. |
+| `/zmclan list [page]` | Lists registered clans. |
+| `/zmclan members <clan> [page]` | Displays clan members. |
+| `/zmclan info <clan>` | Displays clan information. |
+| `/zmclan disband <clan>` | Administratively disbands a clan. |
+| `/zmclan delete <clan>` | Alias for disband. |
+| `/zmclan setleader <clan> <player>` | Transfers clan leadership. |
+| `/zmclan points add <clan> <amount>` | Adds clan points. |
+| `/zmclan points set <clan> <amount>` | Sets clan points. |
+| `/zmclan points remove <clan> <amount>` | Removes clan points. |
+
+Administrative permissions are assigned individually.
+
+The parent permission `zmclans.admin` provides full administrative access to operators.
+
+# 12. Configuration
+
+All configuration files are generated inside:
+
+`plugins/zMClans/`
+
+### Main Configuration Files
+
+| File | Purpose |
+|---|---|
+| `config.yml` | General settings, validation, economy, storage, homes and relationships. |
+| `levels.yml` | Progression, points and level-based limits. |
+| `ranks.yml` | Custom ranks, priorities and permissions. |
+| `notifications.yml` | Titles, actionbars and sounds. |
+| `langs/` | Language files. |
+| `guis/` | Graphical menu configurations. |
+
+### Reloading
+
+After modifying supported configuration files, use:
+
+`/zmclan reload`
+
+This reloads the plugin's configurations, languages, ranks, and menus without requiring a server restart.
+
+# 13. GUIs & Customization
+
+zMClans uses YAML-based graphical menus, allowing server owners to customize the appearance and behavior of their interfaces without modifying Java code.
+
+All menu files are located inside:
+
+`plugins/zMClans/guis/`
+
+### Available Menus
+
+| File | Description |
+|---|---|
+| `general.yml` | Main menus for players with or without a clan. |
+| `members.yml` | Paginated member list. |
+| `member_manage.yml` | Individual member management. |
+| `clanlist.yml` | Clan leaderboard and exploration. |
+| `invite.yml` | Online players available to invite. |
+| `invites.yml` | Received clan invitations. |
+| `settings.yml` | Clan settings. |
+| `clan_info.yml` | Clan information and statistics. |
+| `homes.yml` | Clan home management. |
+| `confirm.yml` | Confirmation menus for important actions. |
+
+### Supported Item Properties
+
+| Property | Description |
+|---|---|
+| `material` | Bukkit material or supported player head. |
+| `slot` | Individual inventory slot. |
+| `slots` | Multiple slots for filler items. |
+| `display-name` | Item display name. |
+| `lore` | Item description. |
+| `glow` | Enables or disables enchantment glow. |
+| `item-flags` | Bukkit item flags. |
+| `action` | Action executed when clicked. |
+
+### Available Actions
+
+- `CLOSE` — Closes the inventory.
+- `CANCEL` — Returns to the previous or main menu.
+- `PAGE_NEXT` — Goes to the next page.
+- `PAGE_PREV` — Goes to the previous page.
+- `OPEN_GUI:<name>` — Opens another GUI.
+- `CREATE_CLAN` — Displays clan creation instructions.
+- `SHOW_HELP` — Displays command help.
+- `TOGGLE_CHAT` — Toggles clan chat.
+- `CLAN_HOME_OR_SETHOME` — Left-click teleports; right-click sets the home.
+- `TOGGLE_SETTING:friendly_fire` — Toggles Friendly Fire.
+- `TOGGLE_SETTING:open_invitations` — Toggles open invitations.
+- `MEMBER_PROMOTE` — Promotes a member.
+- `MEMBER_DEMOTE` — Demotes a member.
+- `MEMBER_KICK` — Removes a member.
+- `MEMBER_TRANSFER_LEADER` — Transfers leadership.
+- `CMD_PLAYER:<command>` — Executes a command as the player.
+- `CMD_CONSOLE:<command>` — Executes a command from the console.
+
+You can also use `require-rank-permission` to hide an item when the player does not have the required rank permission.
+
+**Important:** Action names must match the handlers implemented by zMClans.
+
+# 14. Notifications & Languages
+
+### Languages
+
+zMClans currently supports:
+
+- Spanish (`lang_ES.yml`)
+- English (`lang_EN.yml`)
+
+Choose the language in `config.yml`:
+
+`language: "ES"`
+
+Both language files contain synchronized message keys and support hexadecimal colors.
+
+### Notifications
+
+Notifications are configured in `notifications.yml`.
+
+Each event can independently enable or disable:
+
+- Titles.
+- Actionbars.
+- Sounds.
+
+Titles support title, subtitle, fade-in, stay, and fade-out durations.
+
+Sounds support Bukkit sound names, volume, and pitch.
+
+### Available Notification Events
+
+- Clan creation and disbanding.
+- Point gains and level changes.
+- Member joining and leaving.
+- Member promotion and demotion.
+- Member removal.
+- Leadership transfers.
+- Invitations.
+- Home creation and teleportation.
+- Alliance acceptance.
+
+# 15. PlaceholderAPI
+
+zMClans includes native PlaceholderAPI support.
+
+Install PlaceholderAPI to use the following expansion:
+
+`%zmclans_<placeholder>%`
+
+### Clan Information
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_hasclan%` | Whether the player belongs to a clan. |
+| `%zmclans_clan%` | Clan name. |
+| `%zmclans_name%` | Clan name. |
+| `%zmclans_clanid%` | Clan UUID. |
+| `%zmclans_modtag%` | Formatted custom tag or clan name. |
+| `%zmclans_tag%` | Formatted clan tag. |
+| `%zmclans_tag_nocolor%` | Clan tag without colors. |
+| `%zmclans_desc%` | Clan description. |
+| `%zmclans_desc_nocolor%` | Description without colors. |
+
+### Leadership & Members
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_leader%` | Clan leader. |
+| `%zmclans_is_leader%` | Whether the player is the leader. |
+| `%zmclans_members%` | Total clan members. |
+| `%zmclans_onlinemembers%` | Online clan members. |
+| `%zmclans_slots%` | Maximum member capacity. |
+
+### Points & Levels
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_points%` | Formatted clan points. |
+| `%zmclans_points_unformated%` | Numeric clan points. |
+| `%zmclans_current_position%` | Current leaderboard position. |
+| `%zmclans_top%` | Clan leaderboard position. |
+| `%zmclans_top:<N>%` | Clan name at position N. |
+| `%zmclans_top_tag:<N>%` | Clan tag at position N. |
+| `%zmclans_top_points:<N>%` | Points at position N. |
+| `%zmclans_top_leader:<N>%` | Leader at position N. |
+| `%zmclans_top_members:<N>%` | Members at position N. |
+| `%zmclans_top_kills:<N>%` | Kills at position N. |
+| `%zmclans_top_kdr:<N>%` | KDR at position N. |
+| `%zmclans_top_deaths:<N>%` | Deaths at position N. |
+
+### Clan Settings
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_is_ff%` | Friendly Fire status. |
+| `%zmclans_is_ff_formated%` | Friendly Fire as ON/OFF. |
+| `%zmclans_isopen%` | Open invitations status. |
+| `%zmclans_isopen_formated%` | Open invitations as ON/OFF. |
+| `%zmclans_chat_active%` | Player clan chat status. |
+| `%zmclans_chat_active_formatted%` | Chat status as ON/OFF. |
+
+### Homes & Dates
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_hashome%` | Whether the clan has a home. |
+| `%zmclans_home%` | Home coordinates. |
+| `%zmclans_home_world%` | Home world. |
+| `%zmclans_home_x%` | Home X coordinate. |
+| `%zmclans_home_y%` | Home Y coordinate. |
+| `%zmclans_home_z%` | Home Z coordinate. |
+| `%zmclans_creation_date%` | Clan creation date. |
+| `%zmclans_creation_hours%` | Clan creation timestamp. |
+
+### Player Information
+
+| Placeholder | Description |
+|---|---|
+| `%zmclans_player_role%` | Player rank ID. |
+| `%zmclans_player_role_formated%` | Formatted player rank. |
+| `%zmclans_player_role_prefix%` | Rank prefix. |
+| `%zmclans_player_joindate%` | Clan joining date. |
+| `%zmclans_player_kills%` | Player kills. |
+| `%zmclans_player_deaths%` | Player deaths. |
+| `%zmclans_player_kdr%` | Player KDR. |
+
+### Search
+
+`%zmclans_search_player_clan:<player>%`
+
+Returns the clan name of the specified player.
+
+### Advanced Leaderboard Placeholders
+
+You can also use:
+
+`%zmclans_top_<sort>_<N>_<field>%`
+
+Available sort values:
+
+- `points`
+- `kdr`
+- `kills`
+- `deaths`
+- `members`
+
+Available fields:
+
+- `name`
+- `tag`
+- `value`
+
+Example:
+
+`%zmclans_top_points_1_value%`
+
+Returns the points of the clan ranked first.
+
+### Relational Placeholders
+
+Relational placeholders allow other plugins to identify the relationship between two players.
+
+Format:
+
+`%rel_zmclans_relation_<placeholder>%`
+
+| Placeholder | Description |
+|---|---|
+| `%rel_zmclans_relation_relboolean_member%` | Same clan. |
+| `%rel_zmclans_relation_relboolean_ally%` | Allied clans. |
+| `%rel_zmclans_relation_relboolean_rival%` | Rival clans. |
+| `%rel_zmclans_relation_relboolean_neutral%` | Neutral relationship. |
+| `%rel_zmclans_relation_relcolor%` | Configured relationship color. |
+| `%rel_zmclans_relation_reltext%` | Relationship text. |
+| `%rel_zmclans_relation_reltext_coloured%` | Relationship text with legacy colors. |
+| `%rel_zmclans_relation_reltype%` | Relationship type. |
+
+Available relationship types:
+
+- `sameclan`
+- `ally`
+- `rival`
+- `neutral`
+
+# 16. Storage & Database
+
+zMClans supports two storage systems:
+
+- SQLite
+- MySQL
+
+Storage is configured in `config.yml`.
+
+### SQLite
+
+SQLite is the default option and stores data locally.
+
+Example:
 
 ```yaml
 storage:
-  type: "SQLITE"           # or "MYSQL"
-  auto-save-interval: 5    # minutes between auto-saves
-
+  type: "SQLITE"
+  auto-save-interval: 5
   sqlite:
     file: "database/clans.db"
+```
 
+### MySQL
+
+MySQL allows the plugin to store data in an external database.
+
+Example:
+
+```yaml
+storage:
+  type: "MYSQL"
+  auto-save-interval: 5
   mysql:
     host: "localhost"
     port: 3306
@@ -349,77 +727,194 @@ storage:
     allowPublicKeyRetrieval: true
 ```
 
-- **Performance:** auto-saves run asynchronously to reduce main-thread load.
-- **Write ordering:** queued SQL mutations use a single writer (keeps create → disband order).
-- **Shutdown/reload:** waits for queued writes to finish, then performs a final save before closing the pool.
-- **Migrations:** additive only — adds missing columns without replacing tables or deleting records.
+### Storage Features
 
----
+- HikariCP connection pooling.
+- Asynchronous periodic saves.
+- Ordered database writes.
+- Automatic schema migrations.
+- Final save during plugin shutdown.
+- Existing data is preserved during additive migrations.
 
-## Leveling & Server Settings
+**Important:** Keep your database credentials private and restrict the MySQL account to the database used by zMClans.
 
-### Progression (`levels.yml`)
-Level is calculated from points: `base-points * (level ^ exponent)` between `start-level` and `max-level`. `progression.enabled: false` fixes the level at `start-level`.
+# 17. Economy Integration
 
-`progression.points` defines deltas for `create-clan`, `join-member`, `kill`, `death`, `promote-member`, `demote-member`. Negative values subtract (clan total never goes below 0). Admin point changes use the same level-up and notification flow.
+zMClans supports configurable clan creation costs.
 
-`progression.level-limits.<level>` configures `members`, `homes`, `allies`, `rivals`. Missing levels fall back to the nearest lower entry. Limits are enforced in operations, not just GUIs. `progression.rewards` entries are **informative** — they do not execute commands or give items.
+The cost is controlled by:
 
-### Homes, Invitations & Leaderboard
-- `home.max-homes` — fallback home limit
-- `home.teleport-cooldown`, `home.teleport-warmup`, `home.cancel-on-move`
-- `invitations.expire-seconds` — expiry (0 = never)
-- `invitations.block-if-in-clan` — block invites to players already in a clan
-- `leaderboard.refresh-interval` — cache TTL in seconds (min 1)
-- `relations.ally-request-expire-seconds` — ally request expiry
-- `relations.max-per-clan` — ally/rival fallback if `levels.yml` has no entry
+`clan.creation-cost`
 
-> Reducing a limit does **not** delete existing data. Clans keep homes/relations they already have but can't add more until below the limit.
+Economy integration is configured through `economy.enabled` and `economy.mode`.
 
-### Economy
-- `clan.creation-cost` — creation price
-- `economy.enabled` — enable/disable charging
-- `economy.mode` — `VAULT`, `CUSTOM`, or `NONE`
-  - `VAULT` — requires Vault + economy provider
-  - `CUSTOM` — requires PlaceholderAPI, a `balance-placeholder`, and `take-command` (supports `{player}` and `{amount}`)
-  - `NONE` — no charge
-- `economy.allow-cost-bypass` — enables `zmclans.clan.bypass.cost` for operators
+### Available Modes
 
-> Creation is rejected if the integration is missing, balance is insufficient, or withdrawal fails. No clan is created without a successful charge.
+| Mode | Description | Requirement |
+|---|---|---|
+| `VAULT` | Uses a registered Vault economy provider. | Vault + economy plugin. |
+| `CUSTOM` | Uses a PlaceholderAPI balance and console withdrawal command. | PlaceholderAPI. |
+| `NONE` | No payment required. | None. |
 
----
+### CUSTOM Mode
 
-## Public API & Events
+CUSTOM mode requires:
 
-Facade: `dev.zm.clan.api.ZMClansAPI` — obtained via `zMClans#getAPI()`. Add zMClans as `provided` when compiling.
+- A `balance-placeholder` that returns a numeric balance.
+- A `take-command` executed by the console.
+
+Supported command variables:
+
+- `{player}`
+- `{amount}`
+
+### Cost Bypass
+
+The permission:
+
+`zmclans.clan.bypass.cost`
+
+Allows configured operators to bypass creation costs when `economy.allow-cost-bypass` is enabled.
+
+**Important:** If the required economy integration is unavailable, the balance is insufficient, or the withdrawal fails, clan creation is rejected. The plugin will not create the clan if payment cannot be completed.
+
+# 18. Developer API
+
+zMClans provides a public Java API for developers who want to integrate their plugins with its clan system.
+
+The API is located in:
+
+`dev.zm.clan.api`
+
+Main class:
+
+`dev.zm.clan.api.ZMClansAPI`
+
+### Requirements
+
+- Java 21.
+- Paper API 1.20+.
+- zMClans installed on the server.
+
+### Maven Dependency
+
+If zMClans is not available through a Maven repository, install the JAR locally first:
+
+```bash
+mvn install:install-file -Dfile=zMClans-1.1.0.jar -DgroupId=dev.zm.clan -DartifactId=zMClans -Dversion=1.1.0 -Dpackaging=jar
+```
+
+Then add the dependency:
+
+```xml
+<dependency>
+    <groupId>dev.zm.clan</groupId>
+    <artifactId>zMClans</artifactId>
+    <version>1.1.0</version>
+    <scope>provided</scope>
+</dependency>
+```
+
+Declare the plugin dependency in `plugin.yml`:
+
+```yaml
+depend: [zMClans]
+```
+
+Or, if the integration is optional:
+
+```yaml
+softdepend: [zMClans]
+```
+
+### Getting the API
 
 ```java
 Plugin candidate = Bukkit.getPluginManager().getPlugin("zMClans");
+
 if (candidate instanceof zMClans clans && clans.isEnabled()) {
     ZMClansAPI api = clans.getAPI();
-    api.getClanByPlayer(player.getUniqueId()).ifPresent(clan ->
-        player.sendMessage(clan.name() + " | level " + clan.level() + " | KDR " + clan.kdr()));
 }
 ```
 
-The API exposes immutable snapshots of clans, members, and homes. Lookups by UUID / name / player, member & leaderboard queries, rank permission checks, clan creation, rank assignment, and point changes.
+### Query Methods
 
-> **All calls must run on the main thread.** The API does not expose SQL connections.
+| Method | Description |
+|---|---|
+| `getClan(UUID clanId)` | Finds a clan by UUID. |
+| `getClanByName(String name)` | Finds a clan by name. |
+| `getClanByPlayer(UUID playerId)` | Finds the player's clan. |
+| `getMember(UUID playerId)` | Gets a player's membership. |
+| `getMembers(UUID clanId)` | Gets all clan members. |
+| `hasRankPermission(UUID playerId, String permission)` | Checks a member's rank permission. |
+| `getLeaderboard(String sortBy)` | Gets clans sorted by a statistic. |
 
-### Bukkit Events (`dev.zm.clan.api.event`)
-- `ClanCreatedEvent`
-- `ClanMemberJoinEvent`
-- `ClanMemberLeaveEvent`
-- `ClanPointsChangeEvent`
-- `ClanLevelChangeEvent`
+Leaderboard sorting supports:
+
+- `MEMBERS`
+- `POINTS`
+- `KILLS`
+- `KDR`
+- `DEATHS`
+
+### Mutation Methods
+
+| Method | Description |
+|---|---|
+| `createClan(Player creator, String name, String tag)` | Creates a clan. |
+| `addPoints(UUID clanId, long delta)` | Adds or removes clan points. |
+| `assignRank(UUID actorId, UUID targetId, String rankId)` | Changes a member's rank. |
+
+`assignRank` returns a `RankChangeResult`:
+
+- `SUCCESS`
+- `RANK_NOT_FOUND`
+- `NO_PERMISSION`
+- `SAME_RANK`
+- `CANNOT_ASSIGN_HIGHER`
+
+### Snapshots
+
+The API provides immutable snapshots:
+
+- `ClanSnapshot`
+- `ClanMemberSnapshot`
+- `ClanHomeSnapshot`
+
+These snapshots provide safe access to clan information without exposing mutable internal data.
+
+### Bukkit Events
+
+Available events:
+
+| Event | Description |
+|---|---|
+| `ClanCreatedEvent` | Triggered when a clan is created. |
+| `ClanMemberJoinEvent` | Triggered when a player joins a clan. |
+| `ClanMemberLeaveEvent` | Triggered when a player leaves or is kicked. |
+| `ClanPointsChangeEvent` | Triggered when clan points change. |
+| `ClanLevelChangeEvent` | Triggered when a clan level changes. |
+
+Events are synchronous, execute on the main server thread, and cannot be cancelled.
+
+### Important API Rules
+
+- All API methods must be called from the main server thread.
+- Snapshots are immutable.
+- Database writes are asynchronous.
+- API mutations follow the plugin's permission rules, except `addPoints`, which does not perform Bukkit or rank permission checks.
+- Do not access internal services directly.
+- API events should execute quickly.
+
+**API Limitation:** The current API does not expose methods for disbanding clans, editing homes, managing alliances or rivalries, modifying tags, or sending clan chat messages. These operations are currently available through the plugin's commands and GUIs.
 
 ---
 
-## Compatibility Notes
+# Support & Compatibility
 
-- The leader **cannot leave** their own clan — transfer leadership or disband.
-- `/clan stats` is a legacy alias that opens the consolidated info view (no separate stats menu).
-- Database migrations are additive and preserve existing data.
-- Requires Paper API 1.20+ and Java 21. Vault and PlaceholderAPI are optional unless the configured economy mode requires them.
-- Update checks require a valid resource identifier; they are not needed for the plugin to work.
-```
+### Compatibility
+
+- Paper 1.20+
+- Purpur 1.20+
+- Minecraft 1.20, 1.20.6 and 1.21+
+- Java 21+
